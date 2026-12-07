@@ -1,0 +1,22 @@
+# Build outputs
+app/bin/
+app/obj/
+dist/
+
+# Python caches & logs
+__pycache__/
+*.pyc
+*.log
+
+# Local user config
+trainer_config.json
+
+# Legacy attempt scripts
+active.py
+active_gui.py
+board.py
+winmem.py
+test_active.py
+Start_Active_Push.bat
+README.txt
+LICENSE-SK8TRAINER.txt

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" width="1040" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101216"/>
+      <stop offset="100%" stop-color="#151921"/>
+    </linearGradient>
+    <linearGradient id="limeGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A3FF12"/>
+      <stop offset="100%" stop-color="#6FE000"/>
+    </linearGradient>
+  </defs>
+  <!-- Window Frame -->
+  <rect width="1040" height="620" rx="12" fill="url(#bgGrad)" stroke="#2B313D" stroke-width="2"/>
+  <!-- Title Bar -->
+  <rect width="1040" height="36" rx="12" fill="#171A20"/>
+  <rect y="24" width="1040" height="12" fill="#171A20"/>
+  <circle cx="22" cy="18" r="5" fill="#A3FF12"/>
+  <text x="38" y="22" fill="#F0F3F8" font-size="12" font-weight="700" letter-spacing="1">SKATE 3 RECOMPILED+ — EXTERNAL LIVE TRAINER</text>
+  <rect x="860" y="9" width="160" height="18" rx="4" fill="#0D2C36" stroke="#00E5FF" stroke-width="1"/>
+  <text x="940" y="21" fill="#00E5FF" font-size="10" font-weight="700" text-anchor="middle">ALWAYS ON TOP: ON</text>
+
+  <!-- Left Sidebar -->
+  <rect x="0" y="36" width="210" height="584" fill="#171A20"/>
+  <line x1="210" y1="36" x2="210" y2="620" stroke="#2B313D" stroke-width="1"/>
+  <text x="18" y="72" fill="#A3FF12" font-size="26" font-weight="900">SKATE 3</text>
+  <text x="18" y="88" fill="#8B94A4" font-size="11" font-weight="700" letter-spacing="0.8">RECOMPILED+ TRAINER</text>
+  <rect x="18" y="98" width="174" height="2" fill="#A3FF12" opacity="0.7"/>
+
+  <!-- Nav Items -->
+  <rect x="10" y="114" width="190" height="34" rx="5" fill="#22291A"/>
+  <rect x="10" y="118" width="3" height="26" rx="1.5" fill="#A3FF12"/>
+  <text x="26" y="136" fill="#A3FF12" font-size="13" font-weight="700">1. Dashboard</text>
+  <text x="26" y="170" fill="#8B94A4" font-size="13" font-weight="600">2. Speed</text>
+  <text x="26" y="202" fill="#8B94A4" font-size="13" font-weight="600">3. Physics &amp; Tricks</text>
+  <text x="26" y="234" fill="#8B94A4" font-size="13" font-weight="600">4. Hall of Meat</text>
+  <text x="26" y="266" fill="#8B94A4" font-size="13" font-weight="600">5. Movement</text>
+  <text x="26" y="298" fill="#8B94A4" font-size="13" font-weight="600">6. Camera</text>
+  <text x="26" y="330" fill="#8B94A4" font-size="13" font-weight="600">7. Controller Overlay</text>
+  <text x="26" y="362" fill="#8B94A4" font-size="13" font-weight="600">8. Settings</text>
+  <text x="26" y="394" fill="#8B94A4" font-size="13" font-weight="600">9. Diagnostics</text>
+
+  <!-- Sidebar Footer Status -->
+  <rect x="14" y="458" width="182" height="72" rx="6" fill="#1E222A" stroke="#2B313D"/>
+  <circle cx="28" cy="476" r="4.5" fill="#A3FF12"/>
+  <text x="39" y="480" fill="#A3FF12" font-size="11" font-weight="700">CONNECTED (TU3)</text>
+  <text x="24" y="505" fill="#A3FF12" font-size="20" font-weight="900">76.8 km/h</text>
+  <text x="24" y="520" fill="#8B94A4" font-size="10.5">On Board (Riding)</text>
+  <rect x="14" y="538" width="182" height="30" rx="5" fill="#0D2C36" stroke="#00E5FF"/>
+  <text x="105" y="557" fill="#00E5FF" font-size="11" font-weight="700" text-anchor="middle">ALWAYS ON TOP: ON</text>
+  <rect x="14" y="575" width="182" height="32" rx="5" fill="#3A1A1D" stroke="#7A282D"/>
+  <text x="105" y="595" fill="#FF8789" font-size="11" font-weight="700" text-anchor="middle">RESTORE ALL VANILLA (F9)</text>
+
+  <!-- Main Content -->
+  <text x="236" y="76" fill="#F0F3F8" font-size="22" font-weight="800">DASHBOARD</text>
+  <rect x="756" y="56" width="260" height="22" rx="4" fill="#1D3310" stroke="#57A819"/>
+  <text x="886" y="71" fill="#A3FF12" font-size="10.5" font-weight="700" text-anchor="middle">OFFLINE FREE SKATE • ZERO CLOCK MODS</text>
+
+  <!-- 3 Telemetry Cards -->
+  <rect x="236" y="96" width="250" height="110" rx="7" fill="#1E222A" stroke="#2B313D"/>
+  <text x="252" y="118" fill="#8B94A4" font-size="10.5" font-weight="700">LIVE SPEED (ACTUAL WORLD TRAVEL)</text>
+  <text x="252" y="164" fill="#A3FF12" font-size="38" font-weight="900">76.8 km/h</text>
+  <text x="252" y="188" fill="#8B94A4" font-size="12">21.35 m/s (body 20.79 m/s)</text>
+
+  <rect x="500" y="96" width="250" height="110" rx="7" fill="#1E222A" stroke="#2B313D"/>
+  <text x="516" y="118" fill="#8B94A4" font-size="10.5" font-weight="700">PEAK SKATING SPEED</text>
+  <text x="516" y="164" fill="#F0F3F8" font-size="38" font-weight="900">91.4 km/h</text>
+  <text x="516" y="188" fill="#8B94A4" font-size="12">Vanilla flat push max: ~30.6 km/h</text>
+
+  <rect x="764" y="96" width="252" height="110" rx="7" fill="#1E222A" stroke="#2B313D"/>
+  <text x="780" y="118" fill="#8B94A4" font-size="10.5" font-weight="700">PHYSICS STATE &amp; POSITION</text>
+  <text x="780" y="148" fill="#F0F3F8" font-size="17" font-weight="700">On Board (Riding)</text>
+  <text x="780" y="170" fill="#8B94A4" font-size="11.5" font-family="Consolas, monospace">X:-658.9  Y: 2.1  Z:-263.5</text>
+  <text x="780" y="190" fill="#A3FF12" font-size="11">TU3 Pointer Chain Verified</text>
+
+  <!-- Speed Presets Card -->
+  <rect x="236" y="220" width="780" height="96" rx="7" fill="#1E222A" stroke="#2B313D"/>
+  <text x="252" y="244" fill="#F0F3F8" font-size="13" font-weight="700">QUICK SKATING SPEED PRESETS</text>
+  <rect x="886" y="229" width="114" height="20" rx="4" fill="#1D3310" stroke="#57A819"/>
+  <text x="943" y="243" fill="#A3FF12" font-size="10" font-weight="700" text-anchor="middle">VERIFIED WORKING</text>
+
+  <g transform="translate(252,262)">
+    <rect width="68" height="34" rx="5" fill="#262B35" stroke="#2B313D"/><text x="34" y="22" fill="#F0F3F8" font-size="12.5" font-weight="700" text-anchor="middle">0.5x</text>
+    <rect x="76" width="88" height="34" rx="5" fill="#262B35" stroke="#2B313D"/><text x="120" y="22" fill="#F0F3F8" font-size="12.5" font-weight="700" text-anchor="middle">1x Vanilla</text>
+    <rect x="172" width="68" height="34" rx="5" fill="#262B35" stroke="#2B313D"/><text x="206" y="22" fill="#F0F3F8" font-size="12.5" font-weight="700" text-anchor="middle">1.5x</text>
+    <rect x="248" width="68" height="34" rx="5" fill="#262B35" stroke="#2B313D"/><text x="282" y="22" fill="#F0F3F8" font-size="12.5" font-weight="700" text-anchor="middle">2x</text>
+    <rect x="324" width="68" height="34" rx="5" fill="url(#limeGlow)"/><text x="358" y="22" fill="#0E110A" font-size="13" font-weight="900" text-anchor="middle">3x</text>
+    <rect x="400" width="68" height="34" rx="5" fill="#262B35" stroke="#2B313D"/><text x="434" y="22" fill="#F0F3F8" font-size="12.5" font-weight="700" text-anchor="middle">4x</text>
+    <rect x="476" width="68" height="34" rx="5" fill="#262B35" stroke="#2B313D"/><text x="510" y="22" fill="#F0F3F8" font-size="12.5" font-weight="700" text-anchor="middle">5x</text>
+    <rect x="556" width="188" height="34" rx="5" fill="#262B35" stroke="#A3FF12"/><text x="650" y="22" fill="#A3FF12" font-size="12" font-weight="700" text-anchor="middle">INSTANT BOOST (F5)</text>
+  </g>
+
+  <!-- Right-Click Pin-Lock Showcase Card -->
+  <rect x="236" y="330" width="780" height="148" rx="7" fill="#1E222A" stroke="#2B313D"/>
+  <text x="252" y="354" fill="#F0F3F8" font-size="13" font-weight="700">RIGHT-CLICK PIN LOCK (PROTECTED FROM RESTORE ALL VANILLA)</text>
+  <text x="252" y="374" fill="#00E5FF" font-size="11.5">Right-click any checkbox or slider to pin it with an electric cyan tick — kept active when pressing F9</text>
+
+  <!-- Pinned Checkbox Example -->
+  <g transform="translate(252,392)">
+    <rect width="18" height="18" rx="4" fill="#00E5FF"/>
+    <path d="M 4,9.5 L 7.5,13 L 14,5" fill="none" stroke="#07151A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="28" y="14" fill="#CFF8FF" font-size="13" font-weight="600">No Fall Damage</text>
+    <rect x="134" y="1" width="52" height="16" rx="3" fill="#0D2C36" stroke="#00E5FF"/>
+    <text x="160" y="12.5" fill="#00E5FF" font-size="9.5" font-weight="800" text-anchor="middle">PINNED</text>
+  </g>
+  <!-- Normal Lime Checkbox Example -->
+  <g transform="translate(500,392)">
+    <rect width="18" height="18" rx="4" fill="#A3FF12"/>
+    <path d="M 4,9.5 L 7.5,13 L 14,5" fill="none" stroke="#0E110A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="28" y="14" fill="#F0F3F8" font-size="13" font-weight="600">Infinite Air Timer (resets on F9)</text>
+  </g>
+
+  <!-- Pinned Slider Example -->
+  <text x="252" y="440" fill="#CFF8FF" font-size="12.5">Maximum Skating Speed Multiplier</text>
+  <text x="998" y="440" fill="#00E5FF" font-size="12.5" font-weight="800" text-anchor="end">3.00x (91.8 km/h)  [PINNED]</text>
+  <rect x="252" y="452" width="746" height="6" rx="3" fill="#2B313D"/>
+  <rect x="252" y="452" width="230" height="6" rx="3" fill="#00E5FF"/>
+  <circle cx="482" cy="455" r="8" fill="#00E5FF" stroke="#101216" stroke-width="2"/>
+
+  <!-- Active Modifiers Footer -->
+  <rect x="236" y="492" width="780" height="106" rx="7" fill="#1E222A" stroke="#2B313D"/>
+  <text x="252" y="516" fill="#F0F3F8" font-size="13" font-weight="700">ACTIVE MODIFIERS</text>
+  <text x="252" y="546" fill="#A3FF12" font-size="14" font-weight="700">Speed 3.00x  •  Push Accel 1.50x  •  Gravity 0.85x  •  Ollie 1.50x  •  No Fall Damage [PINNED]  •  Infinite Air Timer</text>
+  <text x="252" y="576" fill="#8B94A4" font-size="11.5">100 Hz Authoritative 8-Particle Engine • Automatic Vanilla Restore on Exit • DualSense &amp; Xbox Overlay</text>
+</svg>

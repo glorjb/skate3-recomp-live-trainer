@@ -1,0 +1,564 @@
+<Window x:Class="Skate3LiveTrainer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SKATE 3 RECOMPILED+ — EXTERNAL LIVE TRAINER"
+        Width="1040" Height="680" MinWidth="920" MinHeight="600"
+        Background="{StaticResource BgDeepBrush}"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT SIDEBAR -->
+        <Border Grid.Column="0" Background="{StaticResource BgPanelBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <!-- Brand Header -->
+                <StackPanel DockPanel.Dock="Top" Margin="14,16,14,14">
+                    <TextBlock Text="SKATE 3" FontSize="24" FontWeight="Black" Foreground="{StaticResource AccentLimeBrush}" LineHeight="22"/>
+                    <TextBlock Text="RECOMPILED+ TRAINER" FontSize="11" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,1,0,0"/>
+                    <Border Height="2" Background="{StaticResource AccentLimeBrush}" Margin="0,10,0,0" Opacity="0.7"/>
+                </StackPanel>
+
+                <!-- Bottom Status + Restore All -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="12,10,12,14">
+                    <Border Background="{StaticResource BgCardBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="10,8" Margin="0,0,0,8">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                <Ellipse x:Name="DotConn" Width="8" Height="8" Fill="#FF4D4F" Margin="0,0,7,0"/>
+                                <TextBlock x:Name="TxtConnShort" Text="DISCONNECTED" FontSize="11.5" FontWeight="Bold"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtSpeedSidebar" Text="0.0 km/h" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentLimeBrush}"/>
+                            <TextBlock x:Name="TxtStateSidebar" Text="Waiting..." FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="BtnAlwaysOnTop" Content="ALWAYS ON TOP: OFF" Style="{StaticResource ActionButton}" Click="BtnAlwaysOnTop_Click" FontSize="11" Padding="8,6" Margin="0,0,0,6"/>
+                    <Button Content="RESTORE ALL VANILLA (F9)" Style="{StaticResource DangerButton}" Click="BtnRestoreAll_Click" FontSize="11.5" Padding="8,7"/>
+                </StackPanel>
+
+                <!-- Navigation -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <RadioButton x:Name="NavDashboard" Content="1. Dashboard" Style="{StaticResource NavButton}" IsChecked="True" Checked="Nav_Checked" Tag="0"/>
+                        <RadioButton x:Name="NavSpeed" Content="2. Speed" Style="{StaticResource NavButton}" Checked="Nav_Checked" Tag="1"/>
+                        <RadioButton x:Name="NavPhysics" Content="3. Physics &amp; Tricks" Style="{StaticResource NavButton}" Checked="Nav_Checked" Tag="2"/>
+                        <RadioButton x:Name="NavHom" Content="4. Hall of Meat" Style="{StaticResource NavButton}" Checked="Nav_Checked" Tag="3"/>
+                        <RadioButton x:Name="NavMovement" Content="5. Movement" Style="{StaticResource NavButton}" Checked="Nav_Checked" Tag="4"/>
+                        <RadioButton x:Name="NavCamera" Content="6. Camera" Style="{StaticResource NavButton}" Checked="Nav_Checked" Tag="5"/>
+                        <RadioButton x:Name="NavOverlay" Content="7. Controller Overlay" Style="{StaticResource NavButton}" Checked="Nav_Checked" Tag="6"/>
+                        <RadioButton x:Name="NavSettings" Content="8. Settings" Style="{StaticResource NavButton}" Checked="Nav_Checked" Tag="7"/>
+                        <RadioButton x:Name="NavDiag" Content="9. Diagnostics" Style="{StaticResource NavButton}" Checked="Nav_Checked" Tag="8"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- MAIN CONTENT AREA -->
+        <Grid Grid.Column="1" Margin="20,18,20,16">
+            <!-- 0: DASHBOARD -->
+            <ScrollViewer x:Name="Page0" VerticalScrollBarVisibility="Auto" Visibility="Visible">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <TextBlock Text="DASHBOARD" Style="{StaticResource SectionTitle}" Margin="0" DockPanel.Dock="Left"/>
+                        <Border Style="{StaticResource BadgeVerified}" HorizontalAlignment="Right">
+                            <TextBlock Text="OFFLINE FREE SKATE • ZERO CLOCK MODS" FontSize="10.5" FontWeight="Bold" Foreground="#A3FF12"/>
+                        </Border>
+                    </DockPanel>
+
+                    <!-- Telemetry Grid -->
+                    <UniformGrid Columns="3" Margin="0,0,0,10">
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="LIVE SPEED (ACTUAL WORLD TRAVEL)" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="TxtDashSpeedKmh" Text="0.0 km/h" FontSize="34" FontWeight="Black" Foreground="{StaticResource AccentLimeBrush}" Margin="0,2,0,0"/>
+                                <TextBlock x:Name="TxtDashSpeedMps" Text="0.00 m/s  (body 0.00 m/s)" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}" Margin="4,0,4,0">
+                            <StackPanel>
+                                <DockPanel>
+                                    <TextBlock Text="PEAK SKATING SPEED" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" DockPanel.Dock="Left"/>
+                                    <Button Content="Reset" Style="{StaticResource ActionButton}" Padding="6,1" FontSize="10" HorizontalAlignment="Right" Click="BtnResetPeak_Click"/>
+                                </DockPanel>
+                                <TextBlock x:Name="TxtDashPeakKmh" Text="0.0 km/h" FontSize="34" FontWeight="Black" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,0"/>
+                                <TextBlock Text="Vanilla flat push max: ~30.6 km/h" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}" Margin="8,0,0,0">
+                            <StackPanel>
+                                <TextBlock Text="PHYSICS STATE &amp; POSITION" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}"/>
+                                <TextBlock x:Name="TxtDashState" Text="Disconnected" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,6,0,4"/>
+                                <TextBlock x:Name="TxtDashPos" Text="X: 0.0   Y: 0.0   Z: 0.0" FontSize="12" Foreground="{StaticResource TextMutedBrush}" FontFamily="Consolas"/>
+                                <TextBlock x:Name="TxtDashConnDetail" Text="Waiting for skate3.exe..." FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- Quick Speed Presets -->
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <TextBlock Text="QUICK SKATING SPEED PRESETS" FontSize="13" FontWeight="Bold" DockPanel.Dock="Left"/>
+                                <Border Style="{StaticResource BadgeVerified}" HorizontalAlignment="Right">
+                                    <TextBlock Text="VERIFIED WORKING" FontSize="10" FontWeight="Bold" Foreground="#A3FF12"/>
+                                </Border>
+                            </DockPanel>
+                            <WrapPanel>
+                                <Button Content="0.5x" Style="{StaticResource ActionButton}" Width="72" Margin="0,0,6,6" Click="BtnSpeedPreset_Click" Tag="0.5"/>
+                                <Button Content="1x Vanilla" Style="{StaticResource LimeButton}" Width="92" Margin="0,0,6,6" Click="BtnSpeedPreset_Click" Tag="1.0"/>
+                                <Button Content="1.5x" Style="{StaticResource ActionButton}" Width="72" Margin="0,0,6,6" Click="BtnSpeedPreset_Click" Tag="1.5"/>
+                                <Button Content="2x" Style="{StaticResource ActionButton}" Width="72" Margin="0,0,6,6" Click="BtnSpeedPreset_Click" Tag="2.0"/>
+                                <Button Content="3x" Style="{StaticResource ActionButton}" Width="72" Margin="0,0,6,6" Click="BtnSpeedPreset_Click" Tag="3.0"/>
+                                <Button Content="4x" Style="{StaticResource ActionButton}" Width="72" Margin="0,0,6,6" Click="BtnSpeedPreset_Click" Tag="4.0"/>
+                                <Button Content="5x" Style="{StaticResource ActionButton}" Width="72" Margin="0,0,6,6" Click="BtnSpeedPreset_Click" Tag="5.0"/>
+                                <Button Content="Instant Boost (F5)" Style="{StaticResource ActionButton}" Margin="10,0,0,6" Click="BtnBoost_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Active Modifiers -->
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="ACTIVE MODIFIERS" FontSize="13" FontWeight="Bold" DockPanel.Dock="Left"/>
+                                <TextBlock Text="Right-click any checkbox or slider to PIN (cyan tick = kept on Restore All)" FontSize="11" Foreground="#00E5FF" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <TextBlock x:Name="TxtDashModifiers" Text="None (Vanilla Stock)" FontSize="13" Foreground="{StaticResource AccentLimeBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 1: SPEED -->
+            <ScrollViewer x:Name="Page1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <TextBlock Text="SKATING SPEED ENGINE" Style="{StaticResource SectionTitle}" Margin="0" DockPanel.Dock="Left"/>
+                        <Border Style="{StaticResource BadgeVerified}" HorizontalAlignment="Right">
+                            <TextBlock Text="VERIFIED WORKING — AUTHORITATIVE 8-PARTICLE + TUNING" FontSize="10" FontWeight="Bold" Foreground="#A3FF12"/>
+                        </Border>
+                    </DockPanel>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="PRESETS" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,8"/>
+                            <WrapPanel Margin="0,0,0,12">
+                                <Button Content="0.5x" Style="{StaticResource ActionButton}" Width="66" Margin="0,0,6,4" Click="BtnSpeedPreset_Click" Tag="0.5"/>
+                                <Button Content="1x Vanilla" Style="{StaticResource LimeButton}" Width="88" Margin="0,0,6,4" Click="BtnSpeedPreset_Click" Tag="1.0"/>
+                                <Button Content="1.5x" Style="{StaticResource ActionButton}" Width="66" Margin="0,0,6,4" Click="BtnSpeedPreset_Click" Tag="1.5"/>
+                                <Button Content="2x" Style="{StaticResource ActionButton}" Width="66" Margin="0,0,6,4" Click="BtnSpeedPreset_Click" Tag="2.0"/>
+                                <Button Content="3x" Style="{StaticResource ActionButton}" Width="66" Margin="0,0,6,4" Click="BtnSpeedPreset_Click" Tag="3.0"/>
+                                <Button Content="4x" Style="{StaticResource ActionButton}" Width="66" Margin="0,0,6,4" Click="BtnSpeedPreset_Click" Tag="4.0"/>
+                                <Button Content="5x" Style="{StaticResource ActionButton}" Width="66" Margin="0,0,6,4" Click="BtnSpeedPreset_Click" Tag="5.0"/>
+                            </WrapPanel>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Maximum Skating Speed Multiplier (0.1x – 10.0x)" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="LblSpeedMult" Text="1.00x (30.6 km/h)" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldSpeedMult" Minimum="0.1" Maximum="10.0" Value="1.0" TickFrequency="0.1" ValueChanged="TuningSlider_Changed" Margin="0,0,0,12"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Push Acceleration Multiplier (0.1x – 10.0x)" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="LblPushAccel" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldPushAccel" Minimum="0.1" Maximum="10.0" Value="1.0" TickFrequency="0.1" ValueChanged="TuningSlider_Changed" Margin="0,0,0,12"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Rolling Friction Multiplier (0.0x = Frictionless, 1.0x = Vanilla)" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="LblFriction" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldFriction" Minimum="0.0" Maximum="3.0" Value="1.0" TickFrequency="0.05" ValueChanged="TuningSlider_Changed" Margin="0,0,0,12"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Momentum Retention (Coast Speed Preservation)" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="LblMomentum" Text="0%" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldMomentum" Minimum="0" Maximum="100" Value="0" TickFrequency="5" ValueChanged="TuningSlider_Changed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="BOOST, ACCELERATION &amp; SPEED LIMITER" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10"/>
+                            <CheckBox x:Name="ChkContinuousAccel" Content="Continuous Acceleration (auto-accelerate toward max speed while rolling on board)" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed" Margin="0,0,0,10"/>
+
+                            <DockPanel Margin="0,0,0,4">
+                                <CheckBox x:Name="ChkSpeedLimiter" Content="Maximum Speed Limiter" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed"/>
+                                <TextBlock x:Name="LblSpeedLimit" Text="120 km/h" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldSpeedLimit" Minimum="15" Maximum="320" Value="120" TickFrequency="5" ValueChanged="TuningSlider_Changed" Margin="0,0,0,12"/>
+
+                            <DockPanel Margin="0,4,0,4">
+                                <TextBlock Text="Instant Board Boost Target Speed" FontSize="13" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="LblBoostKmh" Text="75 km/h" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldBoostKmh" Minimum="20" Maximum="280" Value="75" TickFrequency="5" ValueChanged="TuningSlider_Changed" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="INSTANT BOARD BOOST (F5)" Style="{StaticResource LimeButton}" Click="BtnBoost_Click" Margin="0,0,8,0"/>
+                                <Button Content="INSTANT STOP (F6)" Style="{StaticResource ActionButton}" Click="BtnStop_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 2: PHYSICS & TRICKS -->
+            <ScrollViewer x:Name="Page2" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="PHYSICS &amp; TRICKS" Style="{StaticResource SectionTitle}"/>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="CORE PHYSICS TUNING" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}"/>
+                                <Border Style="{StaticResource BadgeVerified}" HorizontalAlignment="Right"><TextBlock Text="VERIFIED LIVE OFFSETS" FontSize="10" FontWeight="Bold" Foreground="#A3FF12"/></Border>
+                            </DockPanel>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="World Gravity Multiplier (0.1x Moon – 3.0x Heavy)" FontSize="13"/>
+                                <TextBlock x:Name="LblGravity" Text="1.00x (-9.8 m/s²)" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldGravity" Minimum="0.1" Maximum="3.0" Value="1.0" ValueChanged="TuningSlider_Changed" Margin="0,0,0,10"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Ollie / Pop Height Multiplier" FontSize="13"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="Mega Ollie (3x)" Style="{StaticResource ActionButton}" Padding="8,2" FontSize="11" Margin="0,0,8,0" Click="BtnMegaOllie_Click"/>
+                                    <TextBlock x:Name="LblOllie" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Slider x:Name="SldOllie" Minimum="0.5" Maximum="4.0" Value="1.0" ValueChanged="TuningSlider_Changed" Margin="0,0,0,10"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Spin Speed Multiplier (Body Spin Curve + Max Air Spin)" FontSize="13"/>
+                                <TextBlock x:Name="LblSpin" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldSpin" Minimum="0.5" Maximum="5.0" Value="1.0" ValueChanged="TuningSlider_Changed" Margin="0,0,0,10"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Grind Friction Multiplier (0.0x = Endless Grind)" FontSize="13"/>
+                                <TextBlock x:Name="LblGrindFriction" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldGrindFriction" Minimum="0.0" Maximum="2.0" Value="1.0" ValueChanged="TuningSlider_Changed" Margin="0,0,0,10"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Pump Strength Multiplier" FontSize="13"/>
+                                <TextBlock x:Name="LblPump" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldPump" Minimum="0.5" Maximum="5.0" Value="1.0" ValueChanged="TuningSlider_Changed" Margin="0,0,0,10"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Off-Board Run Speed Multiplier" FontSize="13"/>
+                                <TextBlock x:Name="LblRunSpeed" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldRunSpeed" Minimum="0.5" Maximum="5.0" Value="1.0" ValueChanged="TuningSlider_Changed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="SAFETY, ASSISTS &amp; TIMERS" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,8"/>
+                            <UniformGrid Columns="2">
+                                <CheckBox x:Name="ChkNoFallDamage" Content="No Fall Damage (On/Off Board)" Margin="0,0,0,8" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed"/>
+                                <CheckBox x:Name="ChkNoBail" Content="No Bail (Block Wipeout Latch)" Margin="0,0,0,8" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed"/>
+                                <CheckBox x:Name="ChkInfiniteAir" Content="Infinite Air Timer (No 5s Reset)" Margin="0,0,0,8" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed"/>
+                                <CheckBox x:Name="ChkLandingAssist" Content="Automatic Landing Assistance" Margin="0,0,0,8" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed"/>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock Text="UNSUPPORTED / NOT YET VERIFIED IN EXTERNAL MODE" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}"/>
+                                <Border Style="{StaticResource BadgeUnsupported}" HorizontalAlignment="Right"><TextBlock Text="HONEST STATUS" FontSize="10" FontWeight="Bold" Foreground="#FF8789"/></Border>
+                            </DockPanel>
+                            <TextBlock Text="Flip Speed (inline .vlt rows), Grind/Manual Balance Assist, and Air Control require inline .vlt scanning or code hooks and are intentionally disabled until verified."
+                                       FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 3: HALL OF MEAT -->
+            <ScrollViewer x:Name="Page3" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <TextBlock Text="HALL OF MEAT &amp; RAGDOLL" Style="{StaticResource SectionTitle}" Margin="0" DockPanel.Dock="Left"/>
+                        <Border Style="{StaticResource BadgeVerified}" HorizontalAlignment="Right"><TextBlock Text="VERIFIED LIVE OFFSETS" FontSize="10" FontWeight="Bold" Foreground="#A3FF12"/></Border>
+                    </DockPanel>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="MANUAL TRIGGERS" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,8"/>
+                            <WrapPanel Margin="0,0,0,12">
+                                <Button Content="TRIGGER HALL OF MEAT / RAGDOLL (F8)" Style="{StaticResource LimeButton}" Margin="0,0,8,6" Click="BtnTriggerHom_Click"/>
+                                <Button Content="LAUNCH RAGDOLL IMPULSE" Style="{StaticResource ActionButton}" Margin="0,0,8,6" Click="BtnLaunchRagdoll_Click"/>
+                                <Button Content="RESET VELOCITY (F6)" Style="{StaticResource ActionButton}" Margin="0,0,0,6" Click="BtnStop_Click"/>
+                            </WrapPanel>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Ragdoll Launch Strength" FontSize="13"/>
+                                <TextBlock x:Name="LblRagdollLaunch" Text="14.0 m/s" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldRagdollLaunch" Minimum="5" Maximum="60" Value="14" ValueChanged="TuningSlider_Changed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="RAGDOLL &amp; BAIL PHYSICS" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10"/>
+                            <CheckBox x:Name="ChkInfiniteHom" Content="Infinite Hall of Meat Duration (Removes 20s Bail Timer &amp; Settle Stop)" Margin="0,0,0,8" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed"/>
+                            <CheckBox x:Name="ChkSkate2Ragdoll" Content="Skate 2 Ragdoll Physics (Disable Inverse Mass)" Margin="0,0,0,12" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Ragdoll Gravity Multiplier" FontSize="13"/>
+                                <TextBlock x:Name="LblRagdollGrav" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldRagdollGrav" Minimum="0.1" Maximum="3.0" Value="1.0" ValueChanged="TuningSlider_Changed" Margin="0,0,0,10"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Ragdoll Directional Control &amp; Spin Torque" FontSize="13"/>
+                                <TextBlock x:Name="LblRagdollCtrl" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldRagdollCtrl" Minimum="0.5" Maximum="5.0" Value="1.0" ValueChanged="TuningSlider_Changed" Margin="0,0,0,10"/>
+
+                            <DockPanel Margin="0,4,0,2">
+                                <TextBlock Text="Ragdoll Stiffness / Drive Hold Multiplier" FontSize="13"/>
+                                <TextBlock x:Name="LblRagdollStiff" Text="1.00x" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldRagdollStiff" Minimum="0.0" Maximum="4.0" Value="1.0" ValueChanged="TuningSlider_Changed"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 4: MOVEMENT -->
+            <ScrollViewer x:Name="Page4" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="MOVEMENT &amp; EXPLORATION" Style="{StaticResource SectionTitle}"/>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="INSTANT IMPULSES &amp; VELOCITY CONTROL" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}"/>
+                                <Border Style="{StaticResource BadgeVerified}" HorizontalAlignment="Right"><TextBlock Text="VERIFIED WORKING" FontSize="10" FontWeight="Bold" Foreground="#A3FF12"/></Border>
+                            </DockPanel>
+                            <DockPanel Margin="0,2,0,2">
+                                <TextBlock Text="Vertical Jump Impulse Force" FontSize="13"/>
+                                <TextBlock x:Name="LblJumpForce" Text="8.5 m/s" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldJumpForce" Minimum="2" Maximum="35" Value="8.5" ValueChanged="TuningSlider_Changed" Margin="0,0,0,10"/>
+                            <WrapPanel>
+                                <Button Content="APPLY JUMP IMPULSE (F7)" Style="{StaticResource LimeButton}" Margin="0,0,8,0" Click="BtnJump_Click"/>
+                                <Button Content="INSTANT STOP / RESET VELOCITY (F6)" Style="{StaticResource ActionButton}" Click="BtnStop_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="FLY MODE (ARROW KEYS + SPACE/CTRL)" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}"/>
+                                <Border Style="{StaticResource BadgeExperimental}" HorizontalAlignment="Right"><TextBlock Text="EXPERIMENTAL" FontSize="10" FontWeight="Bold" Foreground="#FFB020"/></Border>
+                            </DockPanel>
+                            <CheckBox x:Name="ChkFlyMode" Content="Enable Fly Mode (Zero Gravity + Direct 8-Particle Velocity Control)" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed" Margin="0,0,0,8"/>
+                            <DockPanel Margin="0,2,0,2">
+                                <TextBlock Text="Fly Speed" FontSize="13"/>
+                                <TextBlock x:Name="LblFlySpeed" Text="16.0 m/s" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldFlySpeed" Minimum="4" Maximum="60" Value="16" ValueChanged="TuningSlider_Changed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="SAVED LOCATIONS / MULTIPLE SESSION MARKERS" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}"/>
+                                <Border Style="{StaticResource BadgeVerified}" HorizontalAlignment="Right"><TextBlock Text="VERIFIED WORKING" FontSize="10" FontWeight="Bold" Foreground="#A3FF12"/></Border>
+                            </DockPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBox x:Name="TxtMarkerName" Text="Spot 1" Width="220" Background="#121419" Foreground="{StaticResource TextPrimaryBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" Padding="6,4" Margin="0,0,8,0"/>
+                                <Button Content="Save Current Position" Style="{StaticResource LimeButton}" Click="BtnSaveLocation_Click" Margin="0,0,8,0"/>
+                                <Button Content="Teleport Selected" Style="{StaticResource ActionButton}" Click="BtnTeleport_Click" Margin="0,0,8,0"/>
+                                <Button Content="Delete" Style="{StaticResource DangerButton}" Click="BtnDeleteLocation_Click"/>
+                            </DockPanel>
+                            <ListBox x:Name="LstLocations" Height="130" Background="#121419" Foreground="{StaticResource TextPrimaryBrush}" BorderBrush="{StaticResource BorderSubtleBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 5: CAMERA -->
+            <ScrollViewer x:Name="Page5" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="CAMERA &amp; VISUALS" Style="{StaticResource SectionTitle}"/>
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="RECOMPILED+ HOST-MANAGED CAMERA FEATURES" FontSize="13" FontWeight="Bold"/>
+                                <Border Style="{StaticResource BadgeUnsupported}" HorizontalAlignment="Right"><TextBlock Text="HOST-SIDE IN RECOMP+" FontSize="10" FontWeight="Bold" Foreground="#FF8789"/></Border>
+                            </DockPanel>
+                            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextMutedBrush}" FontSize="13" LineHeight="20">
+                                In Skate 3 Recompiled+, FOV (skate3_field_of_view), Free Camera (skate3_native_render_scene_freecam), Camera Shake Removal (skate3_cheat_no_camera_shake), Out-of-Bounds (skate3_cheat_out_of_bounds), and HUD Toggle (skate3_native_render_scene_2d) are implemented as native host-side C++ hooks and ImGui cvars inside skate3.exe.
+                                <LineBreak/><LineBreak/>
+                                Because this trainer strictly avoids code injection or modifying skate3.exe, these camera controls are honestly marked as host-managed rather than faking non-functional memory writes. Use the built-in Recompiled+ overlay (RB + Start) to adjust them live.
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 6: CONTROLLER OVERLAY -->
+            <ScrollViewer x:Name="Page6" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <TextBlock Text="CONTROLLER &amp; TRICK OVERLAY" Style="{StaticResource SectionTitle}" Margin="0" DockPanel.Dock="Left"/>
+                        <Border Style="{StaticResource BadgeVerified}" HorizontalAlignment="Right"><TextBlock Text="VERIFIED XINPUT LIVE" FontSize="10" FontWeight="Bold" Foreground="#A3FF12"/></Border>
+                    </DockPanel>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <WrapPanel Margin="0,0,0,12">
+                                <Button x:Name="BtnToggleOverlay" Content="SHOW DETACHABLE OVERLAY" Style="{StaticResource LimeButton}" Click="BtnToggleOverlay_Click" Margin="0,0,10,6"/>
+                                <ComboBox x:Name="CmbControllerStyle" Width="140" SelectedIndex="0" SelectionChanged="CmbControllerStyle_SelectionChanged" Margin="0,0,10,6">
+                                    <ComboBoxItem Content="Xbox"/>
+                                    <ComboBoxItem Content="PlayStation"/>
+                                </ComboBox>
+                                <CheckBox x:Name="ChkTrickTrail" Content="Show Flickit Trick Trail" IsChecked="True" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed" VerticalAlignment="Center"/>
+                            </WrapPanel>
+
+                            <DockPanel Margin="0,0,0,6">
+                                <TextBlock Text="Overlay Opacity" FontSize="13"/>
+                                <TextBlock x:Name="LblOverlayOpacity" Text="88%" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Slider x:Name="SldOverlayOpacity" Minimum="0.3" Maximum="1.0" Value="0.88" ValueChanged="SldOverlayOpacity_ValueChanged" Margin="0,0,0,10"/>
+
+                            <TextBlock Text="OVERLAY CORNER PLACEMENT (OR DRAG OVERLAY DIRECTLY)" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,6"/>
+                            <WrapPanel>
+                                <Button Content="Top-Left" Style="{StaticResource ActionButton}" Margin="0,0,6,0" Click="BtnOverlayPos_Click" Tag="TL"/>
+                                <Button Content="Top-Right" Style="{StaticResource ActionButton}" Margin="0,0,6,0" Click="BtnOverlayPos_Click" Tag="TR"/>
+                                <Button Content="Bottom-Left" Style="{StaticResource ActionButton}" Margin="0,0,6,0" Click="BtnOverlayPos_Click" Tag="BL"/>
+                                <Button Content="Bottom-Right" Style="{StaticResource ActionButton}" Click="BtnOverlayPos_Click" Tag="BR"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="LIVE CONTROLLER PREVIEW (XINPUT + DUALSENSE / HID)" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" DockPanel.Dock="Left"/>
+                                <TextBlock x:Name="TxtPadDevice" Text="Detecting..." FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource AccentLimeBrush}" HorizontalAlignment="Right"/>
+                            </DockPanel>
+                            <Grid Height="112" Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Canvas Width="80" Height="80">
+                                        <Ellipse Width="80" Height="80" Stroke="#3A4252" StrokeThickness="2" Fill="#12151B"/>
+                                        <Line X1="40" Y1="4" X2="40" Y2="76" Stroke="#252B36" StrokeThickness="1"/>
+                                        <Line X1="4" Y1="40" X2="76" Y2="40" Stroke="#252B36" StrokeThickness="1"/>
+                                        <Ellipse x:Name="PrevDotLS" Width="14" Height="14" Fill="#A3FF12" Canvas.Left="33" Canvas.Top="33"/>
+                                    </Canvas>
+                                    <TextBlock Text="LEFT STICK" FontSize="9.5" Foreground="#8B94A4" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Canvas Width="80" Height="80">
+                                        <Ellipse Width="80" Height="80" Stroke="#3A4252" StrokeThickness="2" Fill="#12151B"/>
+                                        <Line X1="40" Y1="4" X2="40" Y2="76" Stroke="#252B36" StrokeThickness="1"/>
+                                        <Line X1="4" Y1="40" X2="76" Y2="40" Stroke="#252B36" StrokeThickness="1"/>
+                                        <Polyline x:Name="PrevTrailRS" Stroke="#88A3FF12" StrokeThickness="2.5" StrokeLineJoin="Round"/>
+                                        <Ellipse x:Name="PrevDotRS" Width="14" Height="14" Fill="#A3FF12" Canvas.Left="33" Canvas.Top="33"/>
+                                    </Canvas>
+                                    <TextBlock Text="RIGHT STICK" FontSize="9.5" Foreground="#8B94A4" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="14,0,0,0">
+                                    <TextBlock x:Name="TxtPrevTriggers" Text="L2 / LT: 0%   •   R2 / RT: 0%" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                                    <TextBlock x:Name="TxtPrevButtons" Text="Pressed: None" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource AccentLimeBrush}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="Supports Xbox (XInput) and PlayStation DualSense / DualShock (HID) natively." FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="RECENT INPUT HISTORY" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,6"/>
+                            <ListBox x:Name="LstInputHistory" Height="130" Background="#121419" Foreground="{StaticResource AccentLimeBrush}" FontFamily="Consolas" FontSize="12" BorderBrush="{StaticResource BorderSubtleBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 7: SETTINGS -->
+            <ScrollViewer x:Name="Page7" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="SETTINGS, PRESETS &amp; HOTKEYS" Style="{StaticResource SectionTitle}"/>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="GLOBAL HOTKEYS (ACTIVE WHILE IN-GAME)" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10"/>
+                            <UniformGrid Columns="2">
+                                <TextBlock Text="Instant Board Boost:" Margin="0,4"/>
+                                <TextBlock x:Name="TxtHkBoost" Text="F5" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
+                                <TextBlock Text="Instant Stop / Reset Velocity:" Margin="0,4"/>
+                                <TextBlock x:Name="TxtHkStop" Text="F6" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
+                                <TextBlock Text="Vertical Jump Impulse:" Margin="0,4"/>
+                                <TextBlock x:Name="TxtHkJump" Text="F7" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
+                                <TextBlock Text="Trigger Hall of Meat / Ragdoll:" Margin="0,4"/>
+                                <TextBlock x:Name="TxtHkHom" Text="F8" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
+                                <TextBlock Text="Restore All Vanilla Values:" Margin="0,4"/>
+                                <TextBlock x:Name="TxtHkRestore" Text="F9" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="TRAINER PRESETS &amp; PROCESS" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10"/>
+                            <CheckBox x:Name="ChkAutoAttach" Content="Automatically detect and reattach to skate3.exe after game restarts" IsChecked="True" Margin="0,0,0,8" Checked="TuningCheck_Changed" Unchecked="TuningCheck_Changed"/>
+                            <CheckBox x:Name="ChkAlwaysOnTop" Content="Always on Top (keep trainer window above Skate 3)" Margin="0,0,0,12" Checked="ChkAlwaysOnTop_Changed" Unchecked="ChkAlwaysOnTop_Changed"/>
+                            <WrapPanel>
+                                <Button Content="Save Preset..." Style="{StaticResource LimeButton}" Margin="0,0,8,0" Click="BtnSavePreset_Click"/>
+                                <Button Content="Load Preset..." Style="{StaticResource ActionButton}" Margin="0,0,8,0" Click="BtnLoadPreset_Click"/>
+                                <Button Content="Restore All Vanilla" Style="{StaticResource DangerButton}" Click="BtnRestoreAll_Click"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 8: DIAGNOSTICS -->
+            <ScrollViewer x:Name="Page8" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,12">
+                        <TextBlock Text="DIAGNOSTICS &amp; VALIDATION" Style="{StaticResource SectionTitle}" Margin="0" DockPanel.Dock="Left"/>
+                        <Button Content="EXPORT DIAGNOSTIC LOG..." Style="{StaticResource LimeButton}" HorizontalAlignment="Right" Click="BtnExportLog_Click"/>
+                    </DockPanel>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="VERIFIED POINTER CHAIN (READ-ONLY INSPECTOR)" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,6"/>
+                            <TextBlock x:Name="TxtDiagChain" Text="Not attached." FontFamily="Consolas" FontSize="11.5" Foreground="{StaticResource AccentLimeBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource CardBorder}">
+                        <StackPanel>
+                            <TextBlock Text="LIVE EVENT &amp; VALIDATION LOG" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,6"/>
+                            <TextBox x:Name="TxtDiagLog" Height="300" IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                                     Background="#0E1014" Foreground="#D4DCE8" FontFamily="Consolas" FontSize="11.5"
+                                     BorderBrush="{StaticResource BorderSubtleBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,83 @@
+<Window x:Class="Skate3LiveTrainer.UI.ControllerOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Skate 3 Controller Overlay"
+        Width="330" Height="175"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+    <Border Background="#DD111419" BorderBrush="#A3FF12" BorderThickness="1.5" CornerRadius="8" Padding="10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0" Margin="0,0,0,6">
+                <TextBlock x:Name="TxtHeader" Text="CONTROLLER OVERLAY" FontSize="11" FontWeight="Bold" Foreground="#A3FF12" DockPanel.Dock="Left"/>
+                <TextBlock x:Name="TxtSpeedMini" Text="0.0 km/h" FontSize="11" FontWeight="Bold" Foreground="#F0F3F8" HorizontalAlignment="Right"/>
+            </DockPanel>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="95"/>
+                    <ColumnDefinition Width="95"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Stick + LT/LB -->
+                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
+                        <Border x:Name="BtnLB" Width="28" Height="14" CornerRadius="3" Background="#22262E" Margin="0,0,4,0">
+                            <TextBlock x:Name="LblLB" Text="LB" FontSize="9" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <Border Width="42" Height="14" CornerRadius="3" Background="#22262E">
+                            <Border x:Name="BarLT" HorizontalAlignment="Left" Width="0" Background="#A3FF12" CornerRadius="3"/>
+                        </Border>
+                    </StackPanel>
+                    <Canvas Width="76" Height="76">
+                        <Ellipse Width="76" Height="76" Stroke="#3A4252" StrokeThickness="2" Fill="#171B22"/>
+                        <Line X1="38" Y1="4" X2="38" Y2="72" Stroke="#252B36" StrokeThickness="1"/>
+                        <Line X1="4" Y1="38" X2="72" Y2="38" Stroke="#252B36" StrokeThickness="1"/>
+                        <Ellipse x:Name="DotLS" Width="14" Height="14" Fill="#A3FF12" Canvas.Left="31" Canvas.Top="31"/>
+                    </Canvas>
+                    <TextBlock Text="LS (STEER)" FontSize="9" Foreground="#8B94A4" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <!-- Right Stick (Trick Stick + Trail) + RT/RB -->
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,4">
+                        <Border Width="42" Height="14" CornerRadius="3" Background="#22262E" Margin="0,0,4,0">
+                            <Border x:Name="BarRT" HorizontalAlignment="Left" Width="0" Background="#A3FF12" CornerRadius="3"/>
+                        </Border>
+                        <Border x:Name="BtnRB" Width="28" Height="14" CornerRadius="3" Background="#22262E">
+                            <TextBlock x:Name="LblRB" Text="RB" FontSize="9" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                    <Canvas x:Name="CanvasRS" Width="76" Height="76">
+                        <Ellipse Width="76" Height="76" Stroke="#3A4252" StrokeThickness="2" Fill="#171B22"/>
+                        <Line X1="38" Y1="4" X2="38" Y2="72" Stroke="#252B36" StrokeThickness="1"/>
+                        <Line X1="4" Y1="38" X2="72" Y2="38" Stroke="#252B36" StrokeThickness="1"/>
+                        <Polyline x:Name="TrailRS" Stroke="#88A3FF12" StrokeThickness="2.5" StrokeLineJoin="Round"/>
+                        <Ellipse x:Name="DotRS" Width="14" Height="14" Fill="#A3FF12" Canvas.Left="31" Canvas.Top="31"/>
+                    </Canvas>
+                    <TextBlock Text="RS (FLICKIT)" FontSize="9" Foreground="#8B94A4" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <!-- Face Buttons -->
+                <Canvas Grid.Column="2" Width="100" Height="100" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Border x:Name="BtnY" Width="26" Height="26" CornerRadius="13" Background="#232832" BorderBrush="#3E4656" BorderThickness="1" Canvas.Left="37" Canvas.Top="8">
+                        <TextBlock x:Name="LblY" Text="Y" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border x:Name="BtnX" Width="26" Height="26" CornerRadius="13" Background="#232832" BorderBrush="#3E4656" BorderThickness="1" Canvas.Left="10" Canvas.Top="35">
+                        <TextBlock x:Name="LblX" Text="X" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border x:Name="BtnB" Width="26" Height="26" CornerRadius="13" Background="#232832" BorderBrush="#3E4656" BorderThickness="1" Canvas.Left="64" Canvas.Top="35">
+                        <TextBlock x:Name="LblB" Text="B" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Border x:Name="BtnA" Width="26" Height="26" CornerRadius="13" Background="#232832" BorderBrush="#3E4656" BorderThickness="1" Canvas.Left="37" Canvas.Top="62">
+                        <TextBlock x:Name="LblA" Text="A" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Canvas>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

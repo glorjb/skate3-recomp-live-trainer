@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230" width="520" height="230" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="520" height="230" rx="12" fill="#111419" stroke="#A3FF12" stroke-width="2"/>
+  <text x="20" y="28" fill="#A3FF12" font-size="12" font-weight="800" letter-spacing="1">DUALSENSE (HID) • 60 HZ LIVE OVERLAY</text>
+  <text x="500" y="28" fill="#F0F3F8" font-size="13" font-weight="800" text-anchor="end">76.8 km/h</text>
+
+  <!-- Left Stick + L1/L2 -->
+  <rect x="34" y="46" width="38" height="18" rx="4" fill="#22262E" stroke="#3A4252"/>
+  <text x="53" y="59" fill="#F0F3F8" font-size="10" font-weight="700" text-anchor="middle">L1</text>
+  <rect x="78" y="46" width="66" height="18" rx="4" fill="#22262E"/>
+  <rect x="78" y="46" width="24" height="18" rx="4" fill="#A3FF12"/>
+  <circle cx="90" cy="130" r="52" fill="#171B22" stroke="#3A4252" stroke-width="2"/>
+  <line x1="90" y1="82" x2="90" y2="178" stroke="#252B36"/>
+  <line x1="42" y1="130" x2="138" y2="130" stroke="#252B36"/>
+  <circle cx="108" cy="112" r="10" fill="#A3FF12"/>
+  <text x="90" y="202" fill="#8B94A4" font-size="10.5" font-weight="700" text-anchor="middle">LS (STEER)</text>
+
+  <!-- Right Stick (Flickit + Glowing Trail) + R1/R2 -->
+  <rect x="194" y="46" width="66" height="18" rx="4" fill="#22262E"/>
+  <rect x="194" y="46" width="52" height="18" rx="4" fill="#A3FF12"/>
+  <rect x="266" y="46" width="38" height="18" rx="4" fill="#A3FF12"/>
+  <text x="285" y="59" fill="#0E110A" font-size="10" font-weight="800" text-anchor="middle">R1</text>
+  <circle cx="248" cy="130" r="52" fill="#171B22" stroke="#3A4252" stroke-width="2"/>
+  <line x1="248" y1="82" x2="248" y2="178" stroke="#252B36"/>
+  <line x1="200" y1="130" x2="296" y2="130" stroke="#252B36"/>
+  <polyline points="248,130 248,166 226,158 214,132 232,100 258,92" fill="none" stroke="#A3FF12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <circle cx="258" cy="92" r="10" fill="#A3FF12"/>
+  <text x="248" y="202" fill="#8B94A4" font-size="10.5" font-weight="700" text-anchor="middle">RS (FLICKIT TRAIL)</text>
+
+  <!-- PlayStation / Xbox Face Buttons -->
+  <circle cx="416" cy="86" r="20" fill="#232832" stroke="#3E4656" stroke-width="1.5"/>
+  <text x="416" y="92" fill="#F0F3F8" font-size="15" font-weight="800" text-anchor="middle">△</text>
+  <circle cx="372" cy="130" r="20" fill="#232832" stroke="#3E4656" stroke-width="1.5"/>
+  <text x="372" y="136" fill="#F0F3F8" font-size="15" font-weight="800" text-anchor="middle">□</text>
+  <circle cx="460" cy="130" r="20" fill="#232832" stroke="#3E4656" stroke-width="1.5"/>
+  <text x="460" y="136" fill="#F0F3F8" font-size="15" font-weight="800" text-anchor="middle">○</text>
+  <circle cx="416" cy="174" r="20" fill="#A3FF12" stroke="#A3FF12" stroke-width="1.5"/>
+  <text x="416" y="180" fill="#0E110A" font-size="15" font-weight="900" text-anchor="middle">✕</text>
+</svg>

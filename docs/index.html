@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skate 3 Recompiled+ — External Live Trainer</title>
+  <style>
+    :root {
+      --bg-deep: #0e1014;
+      --bg-panel: #15181f;
+      --bg-card: #1c2029;
+      --border: #2a303d;
+      --lime: #a3ff12;
+      --cyan: #00e5ff;
+      --text: #f0f3f8;
+      --muted: #8b94a4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Bahnschrift", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #1a2314 0%, var(--bg-deep) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 24px 36px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: #1a2d10;
+      border: 1px solid #57a819;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    h1 span { color: var(--lime); }
+    .subtitle {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-lime {
+      background: var(--lime);
+      color: #0e110a;
+      box-shadow: 0 6px 24px rgba(163, 255, 18, 0.25);
+    }
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+
+    .hero-img {
+      max-width: 1000px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      border: 1px solid var(--border);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 80px;
+    }
+    section { margin-top: 56px; }
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--lime);
+      padding-left: 14px;
+    }
+    .section-desc { color: var(--muted); margin-bottom: 24px; max-width: 760px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .badge-lime { background: #1d3310; color: var(--lime); border: 1px solid #57a819; }
+    .badge-cyan { background: #0d2c36; color: var(--cyan); border: 1px solid var(--cyan); }
+
+    .showcase-split {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    @media (max-width: 820px) {
+      .showcase-split { grid-template-columns: 1fr; }
+    }
+    .showcase-split img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .diagram-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .diagram-box img { width: 100%; max-width: 880px; border-radius: 8px; }
+
+    pre {
+      background: #0b0d11;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      color: var(--lime);
+      font-family: Consolas, monospace;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+    th { background: var(--bg-panel); color: var(--lime); font-size: 0.85rem; letter-spacing: 0.5px; }
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--lime); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="pill">OFFLINE FREE SKATE • ZERO CLOCK / FPS / TIMESTEP MODS</div>
+    <h1>SKATE 3 <span>RECOMPILED+</span><br/>EXTERNAL LIVE TRAINER</h1>
+    <p class="subtitle">
+      A standalone, reversible Windows desktop trainer built specifically for Skate 3 Recompiled+ (TU3).
+      Skate 2×–10× faster using the game's authoritative 8-particle physics assembly while the rest of the world runs at normal speed.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-lime" href="https://github.com/glorjb/skate3-recomp-live-trainer">View on GitHub</a>
+      <a class="btn btn-outline" href="#how-it-works">How the Physics Engine Works</a>
+      <a class="btn btn-outline" href="#quick-start">Build &amp; Run</a>
+    </div>
+    <img class="hero-img" src="images/hero-ui-preview.svg" alt="Skate 3 Recompiled+ External Live Trainer UI" />
+  </header>
+
+  <main>
+    <section id="features">
+      <h2>Verified Features</h2>
+      <p class="section-desc">Every active feature is validated against live TU3 memory pointers and measured via real world-position displacement (<code>holder + 0x70</code>).</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Skating Speed Engine <span class="badge badge-lime">VERIFIED</span></h3>
+          <p>0.1×–10× custom multiplier, quick presets (0.5×–5×), push acceleration, rolling friction, momentum retention, continuous acceleration, speed limiter, and instant board boost (F5).</p>
+        </div>
+        <div class="card">
+          <h3>Right-Click Pin Lock <span class="badge badge-cyan">CYAN TICK</span></h3>
+          <p>Right-click any checkbox or slider to pin it with an electric cyan tick and <code>[PINNED]</code> badge so pressing <strong>Restore All Vanilla (F9)</strong> keeps your favorite settings active.</p>
+        </div>
+        <div class="card">
+          <h3>Physics &amp; Tricks <span class="badge badge-lime">VERIFIED</span></h3>
+          <p>World gravity, ollie height &amp; Mega Ollie, body spin speed, grind friction, pump strength, off-board run speed, automatic landing assist, no fall damage, no bail, and infinite air timer.</p>
+        </div>
+        <div class="card">
+          <h3>Hall of Meat &amp; Ragdoll <span class="badge badge-lime">VERIFIED</span></h3>
+          <p>Trigger Hall of Meat on demand (F8), launch ragdoll impulse, infinite bail duration, ragdoll gravity, directional air control, stiffness, and Skate 2 inverse-mass ragdoll.</p>
+        </div>
+        <div class="card">
+          <h3>Movement &amp; Markers <span class="badge badge-lime">VERIFIED</span></h3>
+          <p>Multiple saved teleport locations / session markers persisted to JSON, instant stop (F6), vertical jump impulse (F7), and experimental zero-gravity Fly Mode.</p>
+        </div>
+        <div class="card">
+          <h3>Always on Top &amp; Smooth UI <span class="badge badge-cyan">WPF .NET 10</span></h3>
+          <p>Dark charcoal &amp; lime-green interface with smooth animated tab transitions, one-click Always on Top mode, automatic process reattach, JSON presets, and exportable diagnostic logs.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="overlay">
+      <h2>DualSense &amp; Xbox Live Controller Overlay</h2>
+      <div class="showcase-split">
+        <div>
+          <p style="margin-bottom: 14px; color: var(--muted);">
+            Built with dual-backend polling: native <strong>XInput</strong> for Xbox controllers plus automatic <strong>WinMM HID</strong> support for <strong>PlayStation 5 DualSense</strong> and <strong>DualShock 4</strong> — no DS4Windows required.
+          </p>
+          <ul style="margin-left: 18px; color: var(--text); font-size: 0.95rem;">
+            <li>60 Hz detachable, draggable, transparent always-on-top overlay</li>
+            <li>Real-time Left &amp; Right analog sticks with glowing <strong>Flickit Trick Trail</strong></li>
+            <li>Live L2/R2 trigger pressure bars, bumpers, face buttons, and input history</li>
+            <li>One-click corner snapping &amp; adjustable opacity</li>
+          </ul>
+        </div>
+        <img src="images/controller-overlay.svg" alt="DualSense and Xbox Live Controller Overlay" />
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2>Reverse Engineering: Why Previous Trainers Failed</h2>
+      <p class="section-desc">
+        Earlier trainers either wrote to the read-only velocity snapshot at <code>body + 0x50</code> or edited <code>physics_push/default</code> without unlocking the skater component's local 8.5 m/s cache (<code>[comp + 0x74C]</code>) and the <code>FrictionVsSpeedNew</code> rolling drag wall above 12.8 m/s.
+      </p>
+      <div class="diagram-box">
+        <img src="images/physics-pipeline.svg" alt="Authoritative Skate 3 Physics Pipeline" />
+      </div>
+    </section>
+
+    <section id="quick-start">
+      <h2>Build &amp; Quick Start</h2>
+      <p class="section-desc">Requires Windows x64, Skate 3 Recompiled+ (TU3), and the .NET 10 SDK to build from source. No administrator privileges required.</p>
+      <pre>git clone https://github.com/glorjb/skate3-recomp-live-trainer.git
+cd skate3-recomp-live-trainer
+dotnet publish app\Skate3LiveTrainer.csproj -c Release -r win-x64 --self-contained false -o dist
+.\Launch_Skate3_Live_Trainer.bat</pre>
+
+      <div style="margin-top: 24px;">
+        <table>
+          <thead>
+            <tr><th>Hotkey</th><th>Action</th><th>Safety</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>F5</strong></td><td>Instant Board Boost</td><td>Writes validated 8-particle velocity only</td></tr>
+            <tr><td><strong>F6</strong></td><td>Instant Stop / Reset Velocity</td><td>Zeroes 8-particle velocity cleanly</td></tr>
+            <tr><td><strong>F7</strong></td><td>Vertical Jump Impulse</td><td>Adds vertical impulse to 8 particles</td></tr>
+            <tr><td><strong>F8</strong></td><td>Trigger Hall of Meat / Ragdoll</td><td>Sets actor wipeout latch</td></tr>
+            <tr><td><strong>F9</strong></td><td>Restore All Vanilla</td><td>Restores unpinned settings; keeps cyan-pinned settings</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built for offline single-player Free Skate on Skate 3 Recompiled+ (TU3). Never modifies <code>skate3.exe</code> or game files.<br/>
+    <a href="https://github.com/glorjb/skate3-recomp-live-trainer">github.com/glorjb/skate3-recomp-live-trainer</a>
+  </footer>
+</body>
+</html>
