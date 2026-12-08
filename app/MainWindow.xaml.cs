@@ -572,7 +572,11 @@ public partial class MainWindow : Window
         _rebindAction = action;
         TxtHkStatus.Text = "Waiting for a key (Esc to cancel)...";
         RefreshHotkeyButtons();
-        Keyboard.ClearFocus(); // so Space/Enter don't re-click the button
+        // Keep keyboard focus inside this window (with no focused element WPF delivers no key
+        // events at all). Rebind_PreviewKeyDown tunnels from the window first and marks every
+        // key handled, so Space/Enter can't re-click the focused button.
+        ((Button)sender).Focus();
+        Activate();
     }
 
     private void Rebind_PreviewKeyDown(object sender, KeyEventArgs e)
