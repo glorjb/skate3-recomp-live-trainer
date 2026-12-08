@@ -170,6 +170,7 @@ public sealed class TrainerEngine : IDisposable
                         _chain = null;
                         _backups.Clear();
                         _hasSample = false;
+                        _prevHspeed = 0f;
                     }
 
                     if (Config.AutoAttach && Stopwatch.GetElapsedTime(lastAttachTry, nowTicks).TotalMilliseconds > 1000)
@@ -211,6 +212,7 @@ public sealed class TrainerEngine : IDisposable
                             Log("Skater pointer chain unloaded (loading screen or menu). Paused writes.");
                             _chain = null;
                             _hasSample = false;
+                            _prevHspeed = 0f;
                         }
                         Latest = new TelemetrySnapshot
                         {
@@ -243,6 +245,7 @@ public sealed class TrainerEngine : IDisposable
                         _chain = resolved;
                         _dirtyTuning = true;
                         _hasSample = false;
+                        _prevHspeed = 0f;
                     }
                     else
                     {
@@ -389,6 +392,51 @@ public sealed class TrainerEngine : IDisposable
         return BinaryPrimitives.ReadSingleBigEndian(_backups[addr]);
     }
 
+    // Overwrite a captured "stock" backup with a corrected vanilla value.
+    private void RepairBackupF32(uint addr, float vanilla)
+    {
+        var b = new byte[4];
+        BinaryPrimitives.WriteSingleBigEndian(b, vanilla);
+        _backups[addr] = b;
+    }
+
+    // Detects "stock" values that were captured from RAM a previous trainer session already
+    // modified (trainer crashed / was killed while speed > 1x). The push caps have known vanilla
+    // values (8.0 / 8.5); if the backup disagrees we return the scale it was polluted by and
+    // repair the backups so 1.0x and Restore All really go back to vanilla.
+    private float RepairPollutedSpeedBackups(WinMem mem, PointerChain c)
+    {
+        float cap08 = StockF32(mem, c.PushRec + 0x08);
+        float k = cap08 / 8.5f;
+        if (!float.IsFinite(k) || k < 0.05f || k > 20f || MathF.Abs(k - 1f) < 0.005f) return 1f;
+
+        RepairBackupF32(c.PushRec + 0x00, 8.0f);
+        RepairBackupF32(c.PushRec + 0x08, 8.5f);
+
+        if (c.CachedPushPtr != 0)
+        {
+            float c0 = StockF32(mem, c.CachedPushPtr + 0x00);
+            float c10 = StockF32(mem, c.CachedPushPtr + 0x10);
+            if (MathF.Abs(c0 - 8.0f * k) < 0.05f * k && MathF.Abs(c10 - 8.5f * k) < 0.05f * k)
+            {
+                RepairBackupF32(c.CachedPushPtr + 0x00, 8.0f);
+                RepairBackupF32(c.CachedPushPtr + 0x10, 8.5f);
+            }
+        }
+
+        float m38 = StockF32(mem, c.ModeRec + Offsets.ModePushCap2);
+        if (MathF.Abs(m38 - 8.0f * k) < 0.05f * k)
+            RepairBackupF32(c.ModeRec + Offsets.ModePushCap2, 8.0f);
+
+        // Push DV was scaled by speed x pushAccel; dividing by the speed factor is exact for the
+        // common case (pushAccel 1x) and always brings it back near vanilla.
+        foreach (uint off in new[] { Offsets.ModePushDvStart, Offsets.ModePushDvEnd })
+            RepairBackupF32(c.ModeRec + off, StockF32(mem, c.ModeRec + off) / k);
+
+        Log($"Detected leftover {k:F2}x speed from a previous session (push cap {cap08:F2}, vanilla 8.50). Repaired stock values.");
+        return k;
+    }
+
     private void WriteF32Backed(WinMem mem, uint addr, float val)
     {
         BackupOnce(mem, addr, 4);
@@ -419,6 +467,8 @@ public sealed class TrainerEngine : IDisposable
         float pushAcc = Math.Clamp(cfg.PushAccelMultiplier, 0.1f, 10.0f);
         float effPushDv = spd * pushAcc;
         float frictScale = Math.Clamp(cfg.RollingFrictionMultiplier, 0.0f, 3.0f);
+
+        RepairPollutedSpeedBackups(mem, c);
 
         // 1. physics_push (+0x00 secondary cap = 8.0, +0x08 MaxPushableSpeed = 8.5)
         WriteF32Backed(mem, c.PushRec + 0x00, StockF32(mem, c.PushRec + 0x00) * spd);
@@ -701,6 +751,7 @@ public sealed class TrainerEngine : IDisposable
                 mem.WriteVec3(c.Holder + Offsets.HolderPosX, tp.X, tp.Y, tp.Z);
                 _totalWrites += nodes.Length * 2 + 1;
                 _hasSample = false;
+                _prevHspeed = 0f;
                 Log($"Teleported to '{tp.Name}' ({tp.X:F1}, {tp.Y:F1}, {tp.Z:F1}).");
             }
         }
@@ -737,7 +788,9 @@ public sealed class TrainerEngine : IDisposable
                 float desired = hspd;
 
                 // 5a. Push / pump acceleration amplifier
-                if (effAccelMult > 1.01f && dv > 0.04f && dv < 8.0f && hspd < targetCap)
+                // (dv ceiling 1.0: a real push adds well under 1 m/s per 10ms tick; bigger jumps are
+                // landings / respawns / stale _prevHspeed and must not be amplified into a launch)
+                if (effAccelMult > 1.01f && dv > 0.04f && dv < 1.0f && hspd < targetCap)
                 {
                     desired = MathF.Min(targetCap, hspd + dv * (effAccelMult - 1.0f));
                 }
@@ -893,6 +946,7 @@ public sealed class TrainerEngine : IDisposable
 
     private bool CheckHotkeyEdge(int vk)
     {
+        if (vk <= 0 || vk > 0xFE) return false; // unbound
         bool down = IsKeyDown(vk);
         bool prev = _keyWasDown.TryGetValue(vk, out bool p) && p;
         _keyWasDown[vk] = down;
@@ -901,11 +955,21 @@ public sealed class TrainerEngine : IDisposable
 
     private void PollHotkeys()
     {
-        if (CheckHotkeyEdge(Config.HotkeyBoost)) _pendingBoost = true;
-        if (CheckHotkeyEdge(Config.HotkeyInstantStop)) _pendingStop = true;
-        if (CheckHotkeyEdge(Config.HotkeyJumpImpulse)) _pendingJump = true;
-        if (CheckHotkeyEdge(Config.HotkeyTriggerHom)) _pendingTriggerHom = true;
-        if (CheckHotkeyEdge(Config.HotkeyRestoreAll)) _pendingRestore = true;
+        // Always update edge state (so alt-tabbing back with a key held doesn't fire), but only
+        // act on keys pressed while the game has focus — GetAsyncKeyState is system-wide, so
+        // e.g. F5 to refresh a browser used to fire Instant Boost and launch the skater.
+        bool boost = CheckHotkeyEdge(Config.HotkeyBoost);
+        bool stop = CheckHotkeyEdge(Config.HotkeyInstantStop);
+        bool jump = CheckHotkeyEdge(Config.HotkeyJumpImpulse);
+        bool hom = CheckHotkeyEdge(Config.HotkeyTriggerHom);
+        bool restore = CheckHotkeyEdge(Config.HotkeyRestoreAll);
+        if (_mem == null || !_mem.IsForeground()) return;
+
+        if (boost) _pendingBoost = true;
+        if (stop) _pendingStop = true;
+        if (jump) _pendingJump = true;
+        if (hom) _pendingTriggerHom = true;
+        if (restore) _pendingRestore = true;
     }
 
     public void Dispose()

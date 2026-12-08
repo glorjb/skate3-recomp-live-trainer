@@ -163,12 +163,7 @@ public partial class MainWindow : Window
             SldOverlayOpacity.Value = _config.OverlayOpacity;
             CmbControllerStyle.SelectedIndex = _config.ControllerStyle == "PlayStation" ? 1 : 0;
 
-            TxtHkBoost.Text = TrainerConfig.KeyName(_config.HotkeyBoost);
-            TxtHkStop.Text = TrainerConfig.KeyName(_config.HotkeyInstantStop);
-            TxtHkJump.Text = TrainerConfig.KeyName(_config.HotkeyJumpImpulse);
-            TxtHkHom.Text = TrainerConfig.KeyName(_config.HotkeyTriggerHom);
-            TxtHkRestore.Text = TrainerConfig.KeyName(_config.HotkeyRestoreAll);
-
+            RefreshHotkeyButtons();
             RefreshPinVisuals();
             UpdateSliderLabels();
         }
@@ -523,6 +518,123 @@ public partial class MainWindow : Window
         _overlay.Top = tag.StartsWith('B') ? wa.Bottom - _overlay.Height - 24 : wa.Top + 24;
     }
 
+    // ---- Hotkey rebinding ----
+
+    private string? _rebindAction;
+
+    private static readonly string[] HotkeyActions = { "Boost", "Stop", "Jump", "Hom", "Restore" };
+
+    private int GetHotkey(string action) => action switch
+    {
+        "Boost" => _config.HotkeyBoost,
+        "Stop" => _config.HotkeyInstantStop,
+        "Jump" => _config.HotkeyJumpImpulse,
+        "Hom" => _config.HotkeyTriggerHom,
+        _ => _config.HotkeyRestoreAll,
+    };
+
+    private void SetHotkey(string action, int vk)
+    {
+        switch (action)
+        {
+            case "Boost": _config.HotkeyBoost = vk; break;
+            case "Stop": _config.HotkeyInstantStop = vk; break;
+            case "Jump": _config.HotkeyJumpImpulse = vk; break;
+            case "Hom": _config.HotkeyTriggerHom = vk; break;
+            default: _config.HotkeyRestoreAll = vk; break;
+        }
+    }
+
+    private Button HotkeyButton(string action) => action switch
+    {
+        "Boost" => TxtHkBoost,
+        "Stop" => TxtHkStop,
+        "Jump" => TxtHkJump,
+        "Hom" => TxtHkHom,
+        _ => TxtHkRestore,
+    };
+
+    private void RefreshHotkeyButtons()
+    {
+        foreach (var a in HotkeyActions)
+        {
+            var b = HotkeyButton(a);
+            b.Content = a == _rebindAction ? "Press a key..." : TrainerConfig.KeyName(GetHotkey(a));
+            b.Foreground = a == _rebindAction ? AmberBrush : LimeBrush;
+        }
+    }
+
+    private void BtnRebind_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string action }) return;
+        if (_rebindAction == action) { EndRebind("Cancelled."); return; }
+        if (_rebindAction == null) PreviewKeyDown += Rebind_PreviewKeyDown;
+        _rebindAction = action;
+        TxtHkStatus.Text = "Waiting for a key (Esc to cancel)...";
+        RefreshHotkeyButtons();
+        Keyboard.ClearFocus(); // so Space/Enter don't re-click the button
+    }
+
+    private void Rebind_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (_rebindAction == null) return;
+        e.Handled = true;
+
+        Key key = e.Key switch
+        {
+            Key.System => e.SystemKey,
+            Key.ImeProcessed => e.ImeProcessedKey,
+            _ => e.Key
+        };
+
+        if (key == Key.Escape) { EndRebind("Cancelled."); return; }
+        if (key is Key.LeftCtrl or Key.RightCtrl or Key.LeftShift or Key.RightShift
+                or Key.LeftAlt or Key.RightAlt or Key.LWin or Key.RWin)
+        {
+            TxtHkStatus.Text = "Modifier keys can't be hotkeys - pick another key.";
+            return;
+        }
+
+        int vk = key is Key.Back or Key.Delete ? 0 : KeyInterop.VirtualKeyFromKey(key);
+        string action = _rebindAction;
+        int old = GetHotkey(action);
+        string msg = vk == 0 ? "Hotkey unbound." : $"Bound to {TrainerConfig.KeyName(vk)}.";
+
+        // Swap with any other action that already uses this key
+        if (vk != 0)
+        {
+            foreach (var other in HotkeyActions)
+            {
+                if (other != action && GetHotkey(other) == vk)
+                {
+                    SetHotkey(other, old);
+                    msg += $" Swapped with another action (now {TrainerConfig.KeyName(old)}).";
+                }
+            }
+            if (vk is 0x25 or 0x26 or 0x27 or 0x28 or 0x20)
+                msg += " Note: arrows/Space also steer Fly Mode.";
+        }
+
+        SetHotkey(action, vk);
+        EndRebind(msg);
+        try { _config.SaveTo(_defaultConfigPath); } catch { }
+    }
+
+    private void EndRebind(string status)
+    {
+        if (_rebindAction != null) PreviewKeyDown -= Rebind_PreviewKeyDown;
+        _rebindAction = null;
+        TxtHkStatus.Text = status;
+        RefreshHotkeyButtons();
+    }
+
+    private void BtnResetHotkeys_Click(object sender, RoutedEventArgs e)
+    {
+        _config.ResetHotkeysToDefaults();
+        EndRebind("Hotkeys reset to F5-F9.");
+        try { _config.SaveTo(_defaultConfigPath); } catch { }
+    }
+
     private void BtnSavePreset_Click(object sender, RoutedEventArgs e)
     {
         var dlg = new SaveFileDialog { Filter = "Trainer Preset (*.json)|*.json", FileName = "skate3_preset.json" };
@@ -535,7 +647,8 @@ public partial class MainWindow : Window
         if (dlg.ShowDialog() == true)
         {
             var loaded = TrainerConfig.LoadFrom(dlg.FileName);
-            _engine.ApplyNewConfig(loaded);
+            // Copy into the shared config instead of handing the engine a separate object:
+            // otherwise the engine kept reading the preset and later slider changes never reached it.
             _config.SpeedMultiplier = loaded.SpeedMultiplier;
             _config.PushAccelMultiplier = loaded.PushAccelMultiplier;
             _config.RollingFrictionMultiplier = loaded.RollingFrictionMultiplier;

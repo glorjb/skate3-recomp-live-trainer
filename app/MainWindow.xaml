@@ -503,19 +503,31 @@
 
                     <Border Style="{StaticResource CardBorder}">
                         <StackPanel>
-                            <TextBlock Text="GLOBAL HOTKEYS (ACTIVE WHILE IN-GAME)" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10"/>
-                            <UniformGrid Columns="2">
-                                <TextBlock Text="Instant Board Boost:" Margin="0,4"/>
-                                <TextBlock x:Name="TxtHkBoost" Text="F5" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
-                                <TextBlock Text="Instant Stop / Reset Velocity:" Margin="0,4"/>
-                                <TextBlock x:Name="TxtHkStop" Text="F6" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
-                                <TextBlock Text="Vertical Jump Impulse:" Margin="0,4"/>
-                                <TextBlock x:Name="TxtHkJump" Text="F7" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
-                                <TextBlock Text="Trigger Hall of Meat / Ragdoll:" Margin="0,4"/>
-                                <TextBlock x:Name="TxtHkHom" Text="F8" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
-                                <TextBlock Text="Restore All Vanilla Values:" Margin="0,4"/>
-                                <TextBlock x:Name="TxtHkRestore" Text="F9" Foreground="{StaticResource AccentLimeBrush}" FontWeight="Bold" Margin="0,4"/>
-                            </UniformGrid>
+                            <TextBlock Text="HOTKEYS (ACTIVE WHILE SKATE 3 IS FOCUSED)" FontSize="12" FontWeight="Bold" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,4"/>
+                            <TextBlock Text="Click a key, then press the new key. Esc cancels, Backspace / Delete unbinds." FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="160"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Text="Instant Board Boost:" VerticalAlignment="Center" Margin="0,4"/>
+                                <Button Grid.Row="0" Grid.Column="1" x:Name="TxtHkBoost" Tag="Boost" Content="F5" Style="{StaticResource ActionButton}" Foreground="{StaticResource AccentLimeBrush}" Margin="0,3" Click="BtnRebind_Click"/>
+                                <TextBlock Grid.Row="1" Text="Instant Stop / Reset Velocity:" VerticalAlignment="Center" Margin="0,4"/>
+                                <Button Grid.Row="1" Grid.Column="1" x:Name="TxtHkStop" Tag="Stop" Content="F6" Style="{StaticResource ActionButton}" Foreground="{StaticResource AccentLimeBrush}" Margin="0,3" Click="BtnRebind_Click"/>
+                                <TextBlock Grid.Row="2" Text="Vertical Jump Impulse:" VerticalAlignment="Center" Margin="0,4"/>
+                                <Button Grid.Row="2" Grid.Column="1" x:Name="TxtHkJump" Tag="Jump" Content="F7" Style="{StaticResource ActionButton}" Foreground="{StaticResource AccentLimeBrush}" Margin="0,3" Click="BtnRebind_Click"/>
+                                <TextBlock Grid.Row="3" Text="Trigger Hall of Meat / Ragdoll:" VerticalAlignment="Center" Margin="0,4"/>
+                                <Button Grid.Row="3" Grid.Column="1" x:Name="TxtHkHom" Tag="Hom" Content="F8" Style="{StaticResource ActionButton}" Foreground="{StaticResource AccentLimeBrush}" Margin="0,3" Click="BtnRebind_Click"/>
+                                <TextBlock Grid.Row="4" Text="Restore All Vanilla Values:" VerticalAlignment="Center" Margin="0,4"/>
+                                <Button Grid.Row="4" Grid.Column="1" x:Name="TxtHkRestore" Tag="Restore" Content="F9" Style="{StaticResource ActionButton}" Foreground="{StaticResource AccentLimeBrush}" Margin="0,3" Click="BtnRebind_Click"/>
+                            </Grid>
+                            <WrapPanel Margin="0,10,0,0">
+                                <Button Content="Reset Hotkeys to Defaults" Style="{StaticResource ActionButton}" Click="BtnResetHotkeys_Click"/>
+                                <TextBlock x:Name="TxtHkStatus" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            </WrapPanel>
                         </StackPanel>
                     </Border>
 

@@ -36,6 +36,21 @@ public sealed class WinMem : IDisposable
     [DllImport("user32.dll")]
     public static extern short GetAsyncKeyState(int vKey);
 
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+
+    // True when the game window (this attached process) has keyboard focus.
+    public bool IsForeground()
+    {
+        IntPtr h = GetForegroundWindow();
+        if (h == IntPtr.Zero) return false;
+        GetWindowThreadProcessId(h, out uint pid);
+        return pid == (uint)Pid;
+    }
+
     private IntPtr _handle;
     public int Pid { get; }
     public string ExePath { get; }
